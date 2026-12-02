@@ -431,7 +431,7 @@ function cmdRestore() {
 	if (backups.length === 0) die('No backups found.');
 	const latest = path.join(backupDir, backups[backups.length - 1]);
 	fs.copyFileSync(latest, serverAsar);
-	log(`Restored ${backups[backups.length - 1]} -> server.asar`);
+	log(`Restored ${backups[backups.length - 1]} -> ${asarName}`);
 }
 
 async function cmdBuild() {
