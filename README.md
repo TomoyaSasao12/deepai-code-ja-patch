@@ -30,7 +30,8 @@
 | 0.3.53 (Windows) | ✅ 動作確認済み |
 | 0.3.56 (Windows) | ✅ 動作確認済み |
 | 0.3.19 (macOS) | 🧪 未検証（コードは対応済み。検証PR歓迎） |
-| Linux版アプリ | 実施不可（公式ダウンロードは現在Windows/Macのみ。将来の提供に備えてCLIは対応済み） |
+| Linux版アプリ (.deb) | ✅ 動作確認済み（Ubuntu 26.04 / x64 / v0.3.56 で実測） |
+| Linux版アプリ (AppImage) | ❌ 非対応（単一ファイル内部は書き換え不可。`.deb` 版をご利用ください） |
 
 新しいバージョンが出たら `versions.json` を更新してPRをお願いします。
 
@@ -70,12 +71,28 @@ npx deepai-code-ja-patch status
 6. **起動試験**（ヘッドレスEdge/ChromeでUIを実際に起動し、JS例外を検査）— **合格するまで一切書き換えません**
 7. バックアップ作成 → 差し替え → ハッシュ照合（不一致なら自動復元）
 
-### Linux / macOS について
+### Linux について
 
-- 公式のダウンロードは現在 **Windows / Mac のみ**です。Linux版が提供された場合に備え、CLIはインストール先候補・Chromium検出・プロセスチェックに対応済みです
+- **`.deb` 版（x64 / Arm）に対応**しています。UIは Windows と同一バンドルで、`/opt/DeepAI Code/resources/app.asar` 1本に収められています（Windowsの `server.asar` 相当）。CLIは自動で `app.asar` を検出してパッチします
+- **AppImage 版は非対応**です（単一ファイル内部は書き換え不可）
+- LinuxではElectronのasar改ざん検証が働かないため、ヒューズ検出時は警告のみ出します
+- `/opt` への書き込みに権限が必要なため `apply` / `restore` は `sudo` で実行します
+- **注意**: `sudo` 環境ではヘッドレス Chromium（snap版含む）の DevTools が開かず、probe が失敗することがあります。その場合は Windows 版と同じ2段階フローを使ってください:
+
+  ```bash
+  # 1) 通常ユーザーでビルド＋起動試験（probe用 chromium が必要: sudo snap install chromium）
+  node bin/patch.mjs build --out /tmp/probe-test.asar
+  node bin/patch.mjs probe --asar /tmp/probe-test.asar
+
+  # 2) "skipped": false を確認してから sudo で適用
+  sudo node bin/patch.mjs apply --skip-probe
+  ```
+
+- バックアップは `/opt/DeepAI Code/resources/ja-patch-backups/` に作成され、`sudo node bin/patch.mjs restore` で復元できます
+
+### macOS について
+
 - macOS版での動作はまだ検証されていません。動作確認・PRを歓迎します（`restore`で元に戻せます）
-- LinuxではElectronのasar改ざん検証が働かないため、ツールはヒューズ検出時に警告のみ出します
-- Linux/macOSで `/opt` 等への書き込みに権限が必要な場合は `sudo` で実行してください
 
 ### 開発者向け
 
