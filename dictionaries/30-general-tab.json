@@ -53,5 +53,13 @@
 	"Directories trusted on this server": "このサーバーで信頼されているディレクトリ",
 	"Allows narrowly checked, read-only Git and GitHub CLI commands in these exact directories without asking. Other commands and file changes still require approval. Applies to all projects on this server in this app.": "これらのディレクトリ内では、限定的に検証された読み取り専用のGit・GitHub CLIコマンドを確認なしで実行できます。その他のコマンドやファイル変更には引き続き承認が必要です。このアプリ内のこのサーバーの全プロジェクトに適用されます。",
 	"Clear all": "すべてクリア",
-	"Add": "追加"
+	"Add": "追加",
+	"MCP servers": "MCPサーバー",
+	"MCP servers are managed by your agent, not here. Ask the agent in a chat to list or add the MCP servers it can use.": "MCPサーバーはエージェント側で管理されます（ここでは管理しません）。チャットでエージェントに依頼すると、利用できるMCPサーバーの一覧表示や追加ができます。",
+	"Not installed": "未インストール",
+	"Enable this environment to open simulators and emulators, whether they run here or on a remote device host.": "この環境で、ここまたはリモートデバイスホスト上で動くシミュレーター・エミュレーターを開けるようにします。",
+	"Allow new agent sessions in this environment to start and control local and remote devices, with required tools set up automatically.": "この環境の新しいエージェントセッションが、ローカル・リモートのデバイスを起動・制御できるようにします。必要なツールは自動でセットアップされます。",
+	" Add host": " ホストを追加",
+	"Select this Mac's local environment in the desktop app to configure computer access. Remote environments, project overrides and other operating systems are not supported.": "デスクトップアプリでこのMacのローカル環境を選択して、コンピューターアクセスを設定します。リモート環境・プロジェクトの上書き・その他のOSはサポート対象外です。",
+	"Allow agents in this local environment to view and control Mac apps. Requires macOS Screen Recording and Accessibility permissions. Turn off to revoke access.": "このローカル環境のエージェントがMacアプリを表示・操作できるようにします。macOSの画面収録とアクセシビリティの権限が必要です。オフにするとアクセスを取り消します。"
 }
