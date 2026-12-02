@@ -2,7 +2,6 @@
 	"__meta": {
 		"part": "settings batch 3b-2 (O-R)"
 	},
-	"None": "なし",
 	"Normal": "通常",
 	"Not": "ではない",
 	"Not authenticated": "未認証",
@@ -145,7 +144,6 @@
 	"Pull requests breadcrumb": "プルリクエストのパンくず",
 	"Pull requests unavailable": "プルリクエストを利用できません",
 	"Query": "クエリ",
-	"Queue": "キュー",
 	"Quit shortcut": "終了ショートカット",
 	"Raised surface": "浮き上がりサーフェス",
 	"Re-add it if you want that terminal output included.": "そのターミナル出力を含めたい場合は、再追加してください。",

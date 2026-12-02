@@ -1,5 +1,7 @@
 {
-	"__meta": { "part": "settings batch 1b (C)" },
+	"__meta": {
+		"part": "settings batch 1b (C)"
+	},
 	"Cancel installation": "インストールをキャンセル",
 	"Cannot add project": "プロジェクトを追加できません",
 	"Capture animations": "キャプチャのアニメーション",
@@ -70,7 +72,6 @@
 	"Client scopes": "クライアントスコープ",
 	"Clone failed": "クローンに失敗しました",
 	"Clone unavailable": "クローンを利用できません",
-	"Closed": "クローズ済み",
 	"Cloud chat": "クラウドチャット",
 	"Cloud chat history": "クラウドチャット履歴",
 	"Cloud connection": "Cloud接続",

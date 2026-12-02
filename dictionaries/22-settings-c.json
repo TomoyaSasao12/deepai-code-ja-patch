@@ -1,5 +1,7 @@
 {
-	"__meta": { "part": "settings batch 2 (D-F)" },
+	"__meta": {
+		"part": "settings batch 2 (D-F)"
+	},
 	"Couldn't change this setting.": "この設定を変更できませんでした。",
 	"Couldn't check snapshots. Try again to continue.": "スナップショットを確認できませんでした。再試行して続行してください。",
 	"Couldn't finish this step. Try again or check Advanced for help.": "このステップを完了できませんでした。再試行するか、「詳細設定」を確認してください。",
@@ -119,8 +121,6 @@
 	"Enable subagents": "サブエージェントを有効化",
 	"Enable the extension": "拡張機能を有効化",
 	"Enabled": "有効",
-	"Encoding": "エンコーディング",
-	"Ended": "終了",
 	"Enter a backend host and pairing code.": "バックエンドのホストとペアリングコードを入力してください。",
 	"Enter a port from 1 to 65535.": "1〜65535のポートを入力してください。",
 	"Enter code": "コードを入力",

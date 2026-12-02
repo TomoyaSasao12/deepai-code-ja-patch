@@ -1,5 +1,7 @@
 {
-	"__meta": { "part": "settings batch 3a (G-L)" },
+	"__meta": {
+		"part": "settings batch 3a (G-L)"
+	},
 	"Generate a one-time link that another device can use to pair with this backend as an authorized client.": "他のデバイスが承認済みクライアントとしてこのバックエンドとペアリングできる、使い切りリンクを生成します。",
 	"Get the beta app": "ベータアプリを入手",
 	"Git fetch interval": "Gitフェッチ間隔",
@@ -40,7 +42,6 @@
 	"Icon": "アイコン",
 	"Identity": "識別情報",
 	"Identity file": "識別ファイル",
-	"Idle": "アイドル",
 	"Idle host monitor": "アイドルホストモニター",
 	"If the final localhost page does not load, paste its full URL here.": "最後のlocalhostページが読み込めない場合は、その完全なURLをここに貼り付けてください。",
 	"Import": "取り込み",

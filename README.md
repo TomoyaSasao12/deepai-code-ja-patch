@@ -92,7 +92,7 @@ node bin/patch.mjs build --asar <server.asar> --out <出力先>   # 起動試験
 
 ### 翻訳方針
 
-- 内部タグと衝突する語（`Success` / `Failure` 等、コードが比較に使う語）は翻訳しない
+- 内部タグと衝突する語（`Success` / `Failure` / `None` / `Some` / `Loading` / `Idle` / `Open` / `Closed` / `Span` / `Ended` / `Queue` / `Done` / `Encoding` / `Unknown` 等、Effectのタグ・コード比較に使う語）は翻訳しない。特に `None` はEffectのOption値タグとして送受信データに現れるため、翻訳するとサーバー環境スキャン等のRPC検証が壊れる（0.3.56で実害確認）
 - キーバインドの WHEN 条件式は**設定値そのもの**なので翻訳しない（下の対応表を参照）
 - 製品名・フォント名・キー名（`SnapShots`、`Arial`、`Enter` 等）は原則原文
 
