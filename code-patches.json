@@ -82,5 +82,11 @@
 		"find": "ve=r?`Stop`:`更新`",
 		"replace": "ve=r?`停止`:`更新`",
 		"note": "Preview stop/refresh toggle. Find is post-dictionary text (Refresh -> 更新)."
+	},
+	{
+		"file": "apps/server/dist/client/assets/SettingsPanels-BmjcZyBJ.js",
+		"find": "Run DeepAI Code's CLI as `deepai` from any terminal.",
+		"replace": "任意のターミナルから `deepai` コマンドで DeepAI Code の CLI を実行します。",
+		"note": "deepai CLI row description (double-quoted string with escaped backticks; dict only covers backtick literals). Replacement uses plain backticks (safe inside double quotes)."
 	}
 ]

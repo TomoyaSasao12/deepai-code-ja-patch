@@ -44,5 +44,14 @@
 	"Inspect processes, resource use, and logs on this environment.": "この環境のプロセス・リソース使用量・ログを確認します。",
 	"Allow planning through /plan and the + menu. Accepting a plan returns the chat to Build mode.": "/planと+メニューから計画モードを利用できます。プランを承認するとチャットはビルドモードに戻ります。",
 	"deepai command": "deepaiコマンド",
-	"Send follow-ups at the agent’s next supported opportunity without interrupting, or queue them until the current run finishes. ": "エージェントが次に対応できるタイミングで、中断せずにフォローアップを送信するか、現在の実行が終わるまで待たせます。"
+	"Send follow-ups at the agent’s next supported opportunity without interrupting, or queue them until the current run finishes. ": "エージェントが次に対応できるタイミングで、中断せずにフォローアップを送信するか、現在の実行が終わるまで待たせます。",
+	"Receive beta updates": "ベータ版アップデートを受け取る",
+	"Try upcoming changes before their general release.": "正式リリース前の変更をいち早く試せます。",
+	"Your privacy choices": "プライバシーの選択",
+	"Manage Analytics & performance and other privacy preferences for your DeepAI account. Error reporting follows your analytics preference.": "分析・パフォーマンスおよびDeepAIアカウントのその他のプライバシー設定を管理します。エラーレポートは分析設定に従います。",
+	"Trusted directories": "信頼済みディレクトリ",
+	"Directories trusted on this server": "このサーバーで信頼されているディレクトリ",
+	"Allows narrowly checked, read-only Git and GitHub CLI commands in these exact directories without asking. Other commands and file changes still require approval. Applies to all projects on this server in this app.": "これらのディレクトリ内では、限定的に検証された読み取り専用のGit・GitHub CLIコマンドを確認なしで実行できます。その他のコマンドやファイル変更には引き続き承認が必要です。このアプリ内のこのサーバーの全プロジェクトに適用されます。",
+	"Clear all": "すべてクリア",
+	"Add": "追加"
 }
