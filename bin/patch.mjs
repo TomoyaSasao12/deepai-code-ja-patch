@@ -335,9 +335,15 @@ async function bootProbe(asarPath, { timeoutMs = 20_000 } = {}) {
 	const send = (method, params = {}) => new Promise((resolve) => { const i = ++mid; const h = (e) => { const m = JSON.parse(e.data); if (m.id === i) { ws.removeEventListener('message', h); resolve(m); } }; ws.addEventListener('message', h); ws.send(JSON.stringify({ id: i, method, params })); });
 	await send('Runtime.enable');
 	await send('Page.enable');
-	await send('Page.navigate', { url });
-	await new Promise((r) => setTimeout(r, timeoutMs));
-	const rootChildren = (await send('Runtime.evaluate', { expression: "document.getElementById('root')?.children.length ?? -1" }))?.result?.result?.value;
+	// 複数ルートを順に読み込んで例外を検査する (/chat 以外のルートでのみ壊れるパッチがあった)
+	let rootChildren = -1;
+	const settingsUrl = new URL(url).origin + '/settings/keybindings';
+	for (const route of [url, settingsUrl]) {
+		await send('Page.navigate', { url: route });
+		await new Promise((r) => setTimeout(r, timeoutMs));
+		const n = (await send('Runtime.evaluate', { expression: "document.getElementById('root')?.children.length ?? -1" }))?.result?.result?.value;
+		if (rootChildren === -1) rootChildren = n;
+	}
 	ws.close(); proc.kill(); server.close(); fs.closeSync(fd);
 	rmRf(profileDir);
 	const real = events.filter((e) => !BENIGN.some((re) => re.test(e.text)));

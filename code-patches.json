@@ -20,8 +20,8 @@
 	{
 		"file": "apps/server/dist/client/assets/settings.keybindings-LclNUTAo.js",
 		"find": "f=r||`Always`",
-		"replace": "d=r||`常時`",
-		"note": "Display fallback for empty when-clause (var is d again in 0.3.36)."
+		"replace": "f=r||`常時`",
+		"note": "Display fallback for empty when-clause (translates the VALUE only; variable name must stay as declared — renaming broke 0.3.56 with a duplicate let declaration)."
 	},
 	{
 		"file": "apps/server/dist/client/assets/ChatMarkdown-DV83qBCG.js",
