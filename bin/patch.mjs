@@ -50,7 +50,7 @@ function findResources() {
 		'/Applications/DeepAI Code.app/Contents/Resources',
 		path.join(home, 'Applications', 'DeepAI Code.app', 'Contents', 'Resources'),
 	];
-	for (const c of candidates) if (fs.existsSync(path.join(c, 'server.asar'))) return c;
+	for (const c of candidates) if (fs.existsSync(path.join(c, 'server.asar')) || fs.existsSync(path.join(c, 'app.asar'))) return c;
 	die(`DeepAI Code install not found. Pass --resources "C:\\...\\resources" to point at it manually.`);
 }
 
@@ -359,7 +359,8 @@ function rmRf(dir) { try { fs.rmSync(dir, { recursive: true, force: true }); } c
 // ---------------------------------------------------------------- commands
 async function cmdApply() {
 	const resources = findResources();
-	const serverAsar = path.join(resources, 'server.asar');
+	const asarName = pickMainAsar(resources);
+	const serverAsar = path.join(resources, asarName);
 	const appAsar = path.join(resources, 'app.asar');
 	const version = fs.existsSync(appAsar) ? installedVersion(appAsar) : 'unknown';
 	const versions = JSON.parse(fs.readFileSync(path.join(ROOT, 'versions.json'), 'utf8'));
@@ -422,7 +423,8 @@ async function cmdApply() {
 
 function cmdRestore() {
 	const resources = findResources();
-	const serverAsar = path.join(resources, 'server.asar');
+	const asarName = pickMainAsar(resources);
+	const serverAsar = path.join(resources, asarName);
 	const backupDir = path.join(resources, 'ja-patch-backups');
 	if (!fs.existsSync(backupDir)) die('No backups directory found — nothing to restore.');
 	const backups = fs.readdirSync(backupDir).filter((f) => f.endsWith('.asar')).sort();
@@ -433,7 +435,8 @@ function cmdRestore() {
 }
 
 async function cmdBuild() {
-	const src = flag('--asar') ?? path.join(findResources(), 'server.asar');
+	const resources = findResources();
+	const src = flag('--asar') ?? path.join(resources, pickMainAsar(resources));
 	const out = flag('--out') ?? path.join(process.cwd(), `server-patched-${Date.now()}.asar`);
 	const summary = buildPatchedArchive(path.resolve(src), path.resolve(out));
 	if (flag('--skip-probe') === undefined) log(await bootProbe(path.resolve(out)));
@@ -451,7 +454,8 @@ async function cmdProbe() {
 
 function cmdStatus() {
 	const resources = findResources();
-	const serverAsar = path.join(resources, 'server.asar');
+	const asarName = pickMainAsar(resources);
+	const serverAsar = path.join(resources, asarName);
 	const appAsar = path.join(resources, 'app.asar');
 	const version = fs.existsSync(appAsar) ? installedVersion(appAsar) : 'unknown';
 	const versions = JSON.parse(fs.readFileSync(path.join(ROOT, 'versions.json'), 'utf8'));
@@ -501,6 +505,13 @@ function checkAsarIntegrityFuse(resources) {
 	const bytes = [...buf.subarray(at + 27, at + 27 + 8)];
 	const asarIntegrityEnabled = bytes[4] === 1;
 	return { checked: true, sentinelFound: true, asarIntegrityEnabled, exe };
+}
+
+// Windows/Mac は server.asar、Linux .deb は全コードが app.asar に収められている
+function pickMainAsar(resources) {
+	if (fs.existsSync(path.join(resources, 'server.asar'))) return 'server.asar';
+	if (fs.existsSync(path.join(resources, 'app.asar'))) return 'app.asar';
+	return 'server.asar';
 }
 
 const commands = { apply: cmdApply, restore: cmdRestore, build: cmdBuild, probe: cmdProbe, status: cmdStatus };
