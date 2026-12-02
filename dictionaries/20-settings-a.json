@@ -130,5 +130,10 @@
 	"Built-in default": "内蔵のデフォルト",
 	"Can't find a setting? Keep this project picked above and hop to any other settings page.": "設定が見つからない場合は、上で選択したプロジェクトを選んだまま、他の設定ページへ移動できます。",
 	"Make subagents available when you request them or allow delegation in your instructions. Each subagent uses its account’s usage allowance. Changes to native subagents apply on the next turn; running work continues.": "指示で頼んだときや、指示の中で委任を許可したときにサブエージェントを利用できます。各サブエージェントはアカウントの使用量枠を使用します。ネイティブサブエージェントへの変更は次のターンから適用され、実行中の作業は続行されます。",
-	" Registry agents may manage native subagents separately; these controls always apply to delegation through DeepAI Code.": " レジストリのエージェントはネイティブサブエージェントを別々に管理する場合があります。これらの設定は常に、DeepAI Codeを経由する委任に適用されます。"
+	" Registry agents may manage native subagents separately; these controls always apply to delegation through DeepAI Code.": " レジストリのエージェントはネイティブサブエージェントを別々に管理する場合があります。これらの設定は常に、DeepAI Codeを経由する委任に適用されます。",
+	"Repositories": "リポジトリ",
+	"Keeps this project's default branch current when the checkout has no local changes or commits.": "ローカルの変更やコミットがないとき、このプロジェクトの既定ブランチを最新に保ちます。",
+	"Keeps the default branch current when the checkout has no local changes or commits. Projects can override it.": "ローカルの変更やコミットがないとき、既定ブランチを最新に保ちます。プロジェクト単位で上書きできます。",
+	"Pull requests in this project start with this method.": "このプロジェクトのプルリクエストはこの方法で開始します。",
+	"Pull requests start with this method. Last selected reuses whatever you chose most recently on this device.": "プルリクエストはこの方法で開始します。「最後に選択したもの」は、このデバイスで最後に選んだ方法を再利用します。"
 }
