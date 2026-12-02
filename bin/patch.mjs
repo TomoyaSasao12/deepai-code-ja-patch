@@ -41,6 +41,11 @@ function findResources() {
 	const candidates = process.platform === 'win32' ? [
 		path.join(home, 'AppData', 'Local', 'Programs', 'deepai-code-desktop', 'resources'),
 		path.join('C:', 'Program Files', 'DeepAI Code', 'resources'),
+	] : process.platform === 'linux' ? [
+		'/opt/DeepAI Code/resources',
+		'/opt/deepai-code/resources',
+		'/opt/DeepAICode/resources',
+		'/usr/lib/deepai-code/resources',
 	] : [
 		'/Applications/DeepAI Code.app/Contents/Resources',
 		path.join(home, 'Applications', 'DeepAI Code.app', 'Contents', 'Resources'),
