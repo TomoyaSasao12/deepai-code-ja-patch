@@ -1,5 +1,7 @@
 {
-	"__meta": { "part": "settings batch 1a" },
+	"__meta": {
+		"part": "settings batch 1a"
+	},
 	"Add project": "プロジェクトを追加",
 	"Add hub": "ハブを追加",
 	"Add provider": "プロバイダーを追加",
@@ -126,5 +128,7 @@
 	"Browser storage is unavailable, so the change was not kept.": "ブラウザーストレージが利用できないため、変更は保持されませんでした。",
 	"Build": "ビルド",
 	"Built-in default": "内蔵のデフォルト",
-	"Can't find a setting? Keep this project picked above and hop to any other settings page.": "設定が見つからない場合は、上で選択したプロジェクトを選んだまま、他の設定ページへ移動できます。"
+	"Can't find a setting? Keep this project picked above and hop to any other settings page.": "設定が見つからない場合は、上で選択したプロジェクトを選んだまま、他の設定ページへ移動できます。",
+	"Make subagents available when you request them or allow delegation in your instructions. Each subagent uses its account’s usage allowance. Changes to native subagents apply on the next turn; running work continues.": "指示で頼んだときや、指示の中で委任を許可したときにサブエージェントを利用できます。各サブエージェントはアカウントの使用量枠を使用します。ネイティブサブエージェントへの変更は次のターンから適用され、実行中の作業は続行されます。",
+	" Registry agents may manage native subagents separately; these controls always apply to delegation through DeepAI Code.": " レジストリのエージェントはネイティブサブエージェントを別々に管理する場合があります。これらの設定は常に、DeepAI Codeを経由する委任に適用されます。"
 }
