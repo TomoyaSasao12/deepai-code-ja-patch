@@ -136,7 +136,6 @@
 	"SSH password prompt failed.": "SSHパスワードの入力に失敗しました。",
 	"SSH Password Required": "SSHパスワードが必要です",
 	"SSH target": "SSHターゲット",
-	"Stable": "安定版",
 	"Start a new chat to change models": "モデルを変更するには新規チャットを開始",
 	"Start a new chat to switch providers": "プロバイダーを切り替えるには新規チャットを開始",
 	"Start a new Git repository from a name": "名前を指定して新しいGitリポジトリを作成",

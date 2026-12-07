@@ -16,6 +16,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import http from 'node:http';
+import net from 'node:net';
 import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
@@ -321,10 +322,19 @@ async function bootProbe(asarPath, { timeoutMs = 20_000 } = {}) {
 	const url = `http://127.0.0.1:${server.address().port}/chat`;
 
 	const profileDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ja-patch-profile-'));
-	const proc = spawn(browser, ['--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check', '--remote-debugging-port=0', `--user-data-dir=${profileDir}`, url], { stdio: ['ignore', 'pipe', 'pipe'] });
+	// Edge/Chrome 158+ no longer prints "DevTools listening on" to stderr; pick a
+	// free port ourselves and poll the CDP HTTP endpoint (stderr fallback kept).
+	const cdpPort = await new Promise((resolve) => {
+		const srv = net.createServer();
+		srv.listen(0, '127.0.0.1', () => { const p = srv.address().port; srv.close(() => resolve(p)); });
+	});
+	const proc = spawn(browser, ['--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check', `--remote-debugging-port=${cdpPort}`, `--user-data-dir=${profileDir}`, url], { stdio: ['ignore', 'pipe', 'pipe'] });
 	let wsUrl = null;
 	proc.stderr.on('data', (d) => { const m = String(d).match(/DevTools listening on (ws:\/\/\S+)/); if (m) wsUrl = m[1]; });
-	for (let i = 0; i < 120 && !wsUrl; i++) await new Promise((r) => setTimeout(r, 100));
+	for (let i = 0; i < 150 && !wsUrl; i++) {
+		await new Promise((r) => setTimeout(r, 100));
+		try { const r = await fetch(`http://127.0.0.1:${cdpPort}/json/version`); if (r.ok) wsUrl = `ws://127.0.0.1:${cdpPort}`; } catch {}
+	}
 	if (!wsUrl) { proc.kill(); server.close(); return { skipped: true, reason: 'browser DevTools endpoint did not open' }; }
 	const httpBase = wsUrl.replace('ws://', 'http://').split('/devtools')[0];
 	const page = (await (await fetch(httpBase + '/json/list')).json()).find((t) => t.type === 'page');

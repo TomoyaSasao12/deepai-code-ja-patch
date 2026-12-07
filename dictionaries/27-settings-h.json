@@ -172,7 +172,6 @@
 	"Use your desktop's shortcut settings file.": "デスクトップのショートカット設定ファイルを使用します。",
 	"Use your instructions for change descriptions and change requests in every project.": "すべてのプロジェクトで、変更説明と変更リクエストにあなたの指示を使います。",
 	"Used for thread titles and other generated text on connected devices with this provider. Source control can override it.": "このプロバイダーに接続したデバイス上で、スレッドタイトルなどの生成テキストに使われます。ソース管理で上書きできます。",
-	"Username": "ユーザー名",
 	"Uses the custom binary path below. Installation keeps that path.": "下のカスタムバイナリパスを使用します。インストール後もそのパスが保持されます。",
 	"Uses your Atlassian account, so it reaches every repository you can. Give it read and write access to repositories and pull requests, and read:user:bitbucket.": "あなたのAtlassianアカウントを使うため、アクセスできる全リポジトリに届きます。リポジトリとプルリクエストへの読み書き、および read:user:bitbucket を許可してください。",
 	"Using CURSOR_API_KEY. Remove it from this provider's environment to use browser sign-in.": "CURSOR_API_KEYを使用中です。ブラウザーサインインを使うには、このプロバイダーの環境から削除してください。",
