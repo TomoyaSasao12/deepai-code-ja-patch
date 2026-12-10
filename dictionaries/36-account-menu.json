@@ -1,0 +1,12 @@
+{
+	"__meta": {
+		"part": "Account menu, settings nav labels, and Skills settings description (user-requested from 0.3.59 screenshots). Plan label `DeepAI Free` and the ` Theos left` fragment (number precedes, word order unfixable) are intentionally left as-is."
+	},
+	"Buy Theos": "Theos を購入",
+	"Save Theos": "Theos を節約",
+	"Downloads": "ダウンロード",
+	"SnapShots": "スナップショット",
+	"Plugins": "プラグイン",
+	"The skills you can use with $ in the composer, by provider.": "コンポーザーで $ と一緒に使えるスキルの一覧です（プロバイダー別）。",
+	"Select a project above to include skills from its folder.": "上でプロジェクトを選択すると、そのフォルダーのスキルも対象になります。"
+}
