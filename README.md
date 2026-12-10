@@ -1,13 +1,5 @@
 # DeepAI Code 日本語UIパッチ（非公式）
 
-<div align="center">
-
-[![100% AI Slop — Vibecoded](https://narusenia.github.io/ai-slop-badge/badges/ai-slop-holo.svg)](https://github.com/narusenia/ai-slop-badge)
-
-**このリポジトリはほぼ 100% AI が書きました。** 人間は指示・検証・適用を担当しています。
-
-</div>
-
 [DeepAI Code](https://deepai.org/chat/ai-code)（Windows/Mac用デスクトップ・コーディングエージェント）のUIを日本語化する、**非公式のコミュニティパッチ**です。
 
 > **これは何？** DeepAI Codeには言語設定がありません（v0.3.19時点）。このツールは、あなたのPCにインストールされたアプリ内のUI文字列を、日本語辞書で置き換えたアーカイブを生成して差し替えます。アプリ本体の再配布は一切行いません。
