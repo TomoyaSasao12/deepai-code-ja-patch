@@ -48,6 +48,10 @@
 		"0.3.58": {
 			"status": "tested",
 			"dictionaryRevision": 1
+		},
+		"0.3.59": {
+			"status": "tested",
+			"dictionaryRevision": 1
 		}
 	}
 }

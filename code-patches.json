@@ -1,90 +1,90 @@
 [
 	{
-		"file": "apps/server/dist/client/assets/KeybindingsSettings.logic-E9oMJBto.js",
-		"find": "function P(e){if(e===`thread.settle`)return`Thread: Archive`;",
-		"replace": "var KB_JA={{KB_JA}};function P(e){if(KB_JA[e]!==void 0)return KB_JA[e];if(e===`thread.settle`)return`Thread: Archive`;",
+		"file": "apps/server/dist/client/assets/main-DW3dadii.js",
+		"find": "function QI(e){if(e===`thread.settle`)return`Thread: Archive`;",
+		"replace": "var KB_JA={{KB_JA}};function QI(e){if(KB_JA[e]!==void 0)return KB_JA[e];if(e===`thread.settle`)return`Thread: Archive`;",
 		"note": "Insert Japanese title lookup at the head of the keybinding title function (highest priority). {{KB_JA}} is substituted at build time from dictionaries/_keybinding-titles.json. Filename updated for 0.3.20."
 	},
 	{
-		"file": "apps/server/dist/client/assets/KeybindingsSettings.logic-E9oMJBto.js",
-		"find": "`Run Script: ${F(r.slice(7,-4))}`",
-		"replace": "`スクリプト実行: ${F(r.slice(7,-4))}`",
+		"file": "apps/server/dist/client/assets/main-DW3dadii.js",
+		"find": "`Run Script: ${$I(r.slice(7,-4))}`",
+		"replace": "`スクリプト実行: ${$I(r.slice(7,-4))}`",
 		"note": "Translate the Run Script title prefix (script name itself stays as-is)."
 	},
 	{
-		"file": "apps/server/dist/client/assets/settings.keybindings-Ch-X7FdS.js",
+		"file": "apps/server/dist/client/assets/settings.keybindings-8c1HK2Jn.js",
 		"find": "placeholder:`Always`",
 		"replace": "placeholder:`常時`",
 		"note": "When-clause input placeholder (display only)."
 	},
 	{
-		"file": "apps/server/dist/client/assets/settings.keybindings-Ch-X7FdS.js",
+		"file": "apps/server/dist/client/assets/settings.keybindings-8c1HK2Jn.js",
 		"find": "f=r||`Always`",
 		"replace": "f=r||`常時`",
 		"note": "Display fallback for empty when-clause (translates the VALUE only; variable name must stay as declared — renaming broke 0.3.56 with a duplicate let declaration)."
 	},
 	{
-		"file": "apps/server/dist/client/assets/ChatMarkdown-BKG1tlxy.js",
-		"find": "Open in ${Vi.get(e)??`Editor`}",
+		"file": "apps/server/dist/client/assets/ChatMarkdown-69qMj1Kk.js",
+		"find": "Open in ${ba.get(e)??`Editor`}",
 		"replace": "${Vi.get(e)??`Editor`}で開く",
 		"note": "Open in <editor name> (helper is Ai again in 0.3.36)."
 	},
 	{
-		"file": "apps/server/dist/client/assets/main-VrPBBKOg.js",
+		"file": "apps/server/dist/client/assets/main-DW3dadii.js",
 		"find": "Open in ${vr}",
 		"replace": "${vr}で開く",
 		"note": "Command palette: Open in <editor name> (var br in 0.3.36)."
 	},
 	{
-		"file": "apps/server/dist/client/assets/PreviewPanel-BAeDK3rK.js",
-		"find": "Open in ${L}'s browser",
+		"file": "apps/server/dist/client/assets/PreviewPanel-h8iuoRg9.js",
+		"find": "Open in ${F}'s browser",
 		"replace": "${L}のブラウザーで開く",
 		"note": "Open in <browser name>'s browser (variable renamed in 0.3.30)."
 	},
 	{
-		"file": "apps/server/dist/client/assets/settings.projects-BetughmQ.js",
+		"file": "apps/server/dist/client/assets/settings.projects-C4xLLc8F.js",
 		"find": "Open in ${d}",
 		"replace": "${d}で開く",
 		"note": "Projects settings: Open in <editor name>."
 	},
 	{
-		"file": "apps/server/dist/client/assets/ThreadRouteView-DGnkHPXe.js",
-		"find": "Open in ${N?.label??`editor`}",
+		"file": "apps/server/dist/client/assets/ThreadRouteView-BA_484Fd.js",
+		"find": "Open in ${P?.label??`editor`}",
 		"replace": "${N?.label??`editor`}で開く",
 		"note": "Sidebar: Open in <editor name> (VS Code etc.)."
 	},
 	{
-		"file": "apps/server/dist/client/assets/WorkspaceTabs-QO2K-2NS.js",
+		"file": "apps/server/dist/client/assets/WorkspaceTabs-Ci01rXR7.js",
 		"find": "Close ${e.title}",
 		"replace": "${e.title}を閉じる",
 		"note": "Dynamic tab menu: Close <tab title>."
 	},
 	{
-		"file": "apps/server/dist/client/assets/WorkspaceTabs-QO2K-2NS.js",
+		"file": "apps/server/dist/client/assets/WorkspaceTabs-Ci01rXR7.js",
 		"find": "Close ${t.title}",
 		"replace": "${t.title}を閉じる",
 		"note": "Dynamic tab menu variant."
 	},
 	{
-		"file": "apps/server/dist/client/assets/ThreadRouteView-DGnkHPXe.js",
-		"find": "onClick:zc,children:`Stop`",
-		"replace": "onClick:zc,children:`停止`",
+		"file": "apps/server/dist/client/assets/ThreadRouteView-BA_484Fd.js",
+		"find": "onClick:Jc,children:`Stop`",
+		"replace": "onClick:Jc,children:`停止`",
 		"note": "Stop button label. Bare Stop key is unsafe (mermaid semanticName:`Stop`), so patch this occurrence instead."
 	},
 	{
-		"file": "apps/server/dist/client/assets/ThreadRouteView-DGnkHPXe.js",
-		"find": "children:u_?`停止中...`:`Stop`",
-		"replace": "children:u_?`停止中...`:`停止`",
+		"file": "apps/server/dist/client/assets/ThreadRouteView-BA_484Fd.js",
+		"find": "children:O_?`停止中...`:`Stop`",
+		"replace": "children:O_?`停止中...`:`停止`",
 		"note": "Stop/Stopping toggle. Find is post-dictionary text (Stopping... -> 停止中...)."
 	},
 	{
-		"file": "apps/server/dist/client/assets/PreviewPanel-BAeDK3rK.js",
-		"find": "ve=r?`Stop`:`更新`",
+		"file": "apps/server/dist/client/assets/PreviewPanel-h8iuoRg9.js",
+		"find": "H=r?`Stop`:`更新`",
 		"replace": "ve=r?`停止`:`更新`",
 		"note": "Preview stop/refresh toggle. Find is post-dictionary text (Refresh -> 更新)."
 	},
 	{
-		"file": "apps/server/dist/client/assets/SettingsPanels-B3jfTROh.js",
+		"file": "apps/server/dist/client/assets/SettingsPanels-DO2nstri.js",
 		"find": "Run DeepAI Code's CLI as `deepai` from any terminal.",
 		"replace": "任意のターミナルから `deepai` コマンドで DeepAI Code の CLI を実行します。",
 		"note": "deepai CLI row description (double-quoted string with escaped backticks; dict only covers backtick literals). Replacement uses plain backticks (safe inside double quotes)."

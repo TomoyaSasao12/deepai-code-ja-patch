@@ -1,4 +1,5 @@
 {
+ "__meta": "0.3.58 new settings.connections chunk (remote environments / WSL / Tailscale / pairing UI). Generic state words (Connected, Connecting, Enable, Disable, Update, Refresh, Retry, Host, Server, Stable, Standard, Normal) are intentionally omitted.",
  "Add Cloud connection": "クラウド接続を追加",
  "Add an existing server address or pairing link": "既存のサーバーアドレスまたはペアリングリンクを追加",
  "Add environment": "環境を追加",
@@ -252,5 +253,11 @@
  "Write files": "ファイルを書き込み",
  "Your servers": "あなたのサーバー",
  "Your session does not have permission to manage Cloud connection access.": "このセッションにはクラウド接続アクセスを管理する権限がありません。",
- "__meta": "0.3.58 new settings.connections chunk (remote environments / WSL / Tailscale / pairing UI). Generic state words (Connected, Connecting, Enable, Disable, Update, Refresh, Retry, Host, Server, Stable, Standard, Normal) are intentionally omitted."
+ "Desktop network access is unavailable.": "デスクトップのネットワークアクセスを利用できません。",
+ "Only this machine can connect. Restart with a non-loopback host for remote pairing.": "このマシンからのみ接続できます。リモートペアリングにはループバック以外のホストで再起動してください。",
+ "Remote access is already configured. Change network exposure where the server starts.": "リモートアクセスは既に設定されています。ネットワーク公開はサーバー起動側で変更してください。",
+ "Requests to an offline environment now fail. Anything already held is still delivered.": "オフライン環境へのリクエストは失敗するようになります。保留済みのものは引き続き配信されます。",
+ "Run agents on this computer. Turn off to use DeepAI Code only with remote environments.": "このコンピューターでエージェントを実行します。オフにすると DeepAI Code はリモート環境専用になります。",
+ "These permissions apply to your active route. Other routes may have different permissions.": "これらの権限はアクティブなルートに適用されます。ルートごとに権限が異なる場合があります。",
+ "Revoking…": "取り消し中…"
 }
