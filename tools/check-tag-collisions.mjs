@@ -28,6 +28,22 @@ for (const f of fs.readdirSync(assets).filter((x) => x.endsWith('.js'))) {
 	for (const m of t.matchAll(/U\(\)\(`([\w]+)`/g)) tagUses.add(m[1]);
 }
 
+// Literals that look like UI words but are SDK/library-internal values.
+// Translating these breaks code that compares or assigns them (all observed):
+// - Error     : Sentry exception type name and `e.type !== `Error`` check
+//               (0.3.59: renderer crash loop after opening the browser pane)
+// - Group/Terminal/Time/Remove/Default: regex parser node types (type === `Group`)
+// - Text      : legacy clipboard MIME `setData(`Text`, ...)`
+// - Delete    : keyboard key comparison `e.key === `Delete``
+// - Settled   : internal action name `PM({action:`Settled`})`
+// - Process   : mermaid `semanticName:`Process``
+// - Component : React displayName fallback identifier
+const KNOWN_INTERNAL_LITERALS = new Set([
+	'Error', 'Group', 'Terminal', 'Time', 'Remove', 'Default', 'Text',
+	'Delete', 'Settled', 'Process', 'Component',
+]);
+for (const k of KNOWN_INTERNAL_LITERALS) tagUses.add(k);
+
 const dictDir = path.join(ROOT, 'dictionaries');
 const dict = {};
 for (const f of fs.readdirSync(dictDir).filter((x) => x.endsWith('.json') && !x.startsWith('_'))) {

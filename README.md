@@ -112,6 +112,14 @@ node bin/patch.mjs build --asar <server.asar> --out <出力先>   # 起動試験
 ### 翻訳方針
 
 - 内部タグと衝突する語（`Success` / `Failure` / `None` / `Some` / `Loading` / `Idle` / `Open` / `Closed` / `Span` / `Ended` / `Queue` / `Done` / `Encoding` / `Unknown` 等、Effectのタグ・コード比較に使う語）は翻訳しない。特に `None` はEffectのOption値タグとして送受信データに現れるため、翻訳するとサーバー環境スキャン等のRPC検証が壊れる（0.3.56で実害確認）
+- UIっぽく見えて内部値として使われる語も翻訳しない（`check-tag-collisions.mjs` が機械検査します）:
+  - `Error` — Sentry（エラー報告SDK）の例外型名・型比較に使われている。翻訳するとエラー処理が異常ループしレンダラーがクラッシュする（0.3.59で実害確認。「タブ分割 → Suggested の DeepAI クリックでアプリ全体が白紙化」の原因だった）
+  - `Group` / `Terminal` / `Time` / `Remove` / `Default` — 正規表現パーサーライブラリのノード型（`type === `Group`` 等）
+  - `Text` — クリップボードのレガシーMIME `setData(`Text`, ...)`
+  - `Delete` — キーボードキー比較（`e.key === `Delete``）
+  - `Settled` — 内部アクション名
+  - `Process` — mermaid の `semanticName`
+  - `Component` — React displayName のフォールバック識別子
 - キーバインドの WHEN 条件式は**設定値そのもの**なので翻訳しない（下の対応表を参照）
 - 製品名・フォント名・キー名（`SnapShots`、`Arial`、`Enter` 等）は原則原文
 

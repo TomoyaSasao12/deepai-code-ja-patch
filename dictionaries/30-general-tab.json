@@ -29,7 +29,6 @@
 	"How new worktrees populate git submodules. Project settings can override it.": "新しいワークツリーがgitサブモジュールを取り込む方法。プロジェクト設定で上書きできます。",
 	"Off": "オフ",
 	"Auto": "自動",
-	"Recursive": "再帰的",
 	"Top level only": "トップレベルのみ",
 	"Skip": "スキップ",
 	"Stacked": "縦積み",
